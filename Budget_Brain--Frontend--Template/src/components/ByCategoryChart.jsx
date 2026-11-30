@@ -1,13 +1,4 @@
 import React from "react";
-import {
-  ResponsiveContainer,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip,
-  Cell,
-} from "recharts";
 
 export default function ByCategoryChart({ chartData }) {
   const safe = Array.isArray(chartData) ? chartData : [];
@@ -18,49 +9,39 @@ export default function ByCategoryChart({ chartData }) {
 
   if (!data.length) {
     return (
-      <div className="w-full h-72 grid place-items-center text-gray-400">
+      <div className="w-full h-72 flex items-center justify-center text-gray-400">
         No category data to display.
       </div>
     );
   }
 
- 
-  const colors = ["#7C3AED", "#22D3EE", "#EF4444", "#22C55E"];
+  const colors = ["bg-purple-500", "bg-cyan-400", "bg-red-500", "bg-green-500"];
+  const maxTotal = Math.max(...data.map((d) => d.total), 1); // Avoid division by zero
 
   return (
-    <div className="w-full h-72">
-      <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} margin={{ top: 8, right: 8, bottom: 8, left: 8 }}>
-          <XAxis
-            dataKey="category"
-            axisLine={false}
-            tickLine={false}
-            tick={{ fill: "#cbd5e1", fontSize: 12 }}
-          />
-          <YAxis
-            axisLine={false}
-            tickLine={false}
-            tick={{ fill: "#cbd5e1", fontSize: 12 }}
-          />
-          <Tooltip
-            cursor={{ fill: "rgba(255,255,255,0.04)" }}
-            contentStyle={{
-              background: "#0f172a",
-              border: "1px solid #1f2937",
-              color: "#e5e7eb",
-            }}
-            labelStyle={{ color: "#e5e7eb" }}
-          />
-          <Bar dataKey="total" radius={[8, 8, 0, 0]}>
-            {data.map((entry, index) => (
-              <Cell
-                key={`cell-${index}`}
-                fill={colors[index % colors.length]} 
-              />
-            ))}
-          </Bar>
-        </BarChart>
-      </ResponsiveContainer>
+    <div className="w-full h-72 flex flex-col justify-around p-4 bg-gray-900 rounded-lg">
+      <h3 className="text-sm font-medium text-gray-400 mb-2">Expenses by Category</h3>
+      <div className="space-y-4">
+        {data.map((item, index) => {
+          const percentage = Math.round((item.total / maxTotal) * 100);
+          const barColor = colors[index % colors.length];
+
+          return (
+            <div key={item.category} className="space-y-1">
+              <div className="flex justify-between text-sm">
+                <span className="text-gray-200 font-medium">{item.category}</span>
+                <span className="text-gray-300 font-bold">${item.total.toFixed(2)}</span>
+              </div>
+              <div className="w-full bg-gray-800 rounded-full h-3 overflow-hidden">
+                <div
+                  className={`h-full rounded-full transition-all duration-500 ${barColor}`}
+                  style={{ width: `${Math.max(percentage, 4)}%` }}
+                />
+              </div>
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }

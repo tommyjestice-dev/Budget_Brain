@@ -21,7 +21,7 @@ from django.conf import settings
 from .models import Expense
 from .serializers import ExpenseSerializer
 
-MODEL_ID = getattr(settings, "GEMINI_MODEL", "gemini-2.5-flash") 
+MODEL_ID = getattr(settings, "GEMINI_MODEL", "gemini-3.8-flash") 
 GEMINI_URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL_ID}:generateContent"
 
 @csrf_exempt
@@ -50,7 +50,8 @@ def brainchat(request):
     )
 
    
-    api_key = getattr(settings, "GEMINI_API_KEY", "").strip()
+    api_key = getattr(settings, "GEMINI_API_KEY", "")
+    api_key = api_key.strip()
     if not api_key:
         return JsonResponse({
             "reply": "(Gemini unavailable — missing API key.)",

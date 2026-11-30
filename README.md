@@ -50,9 +50,8 @@ npm run dev
 VITE_API_BASE_URL=http://127.0.0.1:8000
 
 ##Backend (/backend/.env or add to settings):
-GEMINI_API_KEY=your_api_key_here
-GEMINI_MODEL=gemini-2.5-flash
-
+_API_KEY=your_api_key_here
+GEMINI_MODEL=gemini-3.8-flash
 ## Project Structure
 budget-brain/
 ├─ backend/

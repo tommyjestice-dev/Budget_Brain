@@ -94,6 +94,7 @@ export default function Dashboard() {
       console.error(err);
       alert("Delete failed: " + err.message);
       setExpenses(prev);
+      console.log("DASHBOARD CHART DATA:", chartData);
     }
   }
 

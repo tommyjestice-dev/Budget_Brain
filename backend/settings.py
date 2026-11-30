@@ -22,7 +22,8 @@ if not loaded:
     load_dotenv(find_dotenv())
 
 # make it available via settings
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+GEMINI_API_KEY = 'AQ.Ab8RN6LjK7mc-WUZTEhlU2RzzgI7Ev4-axjWUenKAbIZw-zn7Q'
+GEMINI_MODEL = 'gemini-3.8-flash'
 
 
 
